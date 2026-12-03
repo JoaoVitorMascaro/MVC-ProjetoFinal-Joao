@@ -1,0 +1,27 @@
+@model UsuarioAdminDTO?
+@{
+    ViewData["Title"] = "Minha conta";
+}
+
+<section class="loja-secao">
+    <h1>Minha conta</h1>
+    <partial name="_Mensagens" />
+
+    @if (Model != null)
+    {
+        <dl class="dados">
+            <dt>Nome</dt><dd>@Model.Nome</dd>
+            <dt>Usuário</dt><dd>@Model.NomeUsuario</dd>
+            <dt>E-mail</dt><dd>@Model.Email</dd>
+        </dl>
+        <p><a class="botao botao-contorno" asp-controller="Compras" asp-action="Index">Meus pedidos</a></p>
+    }
+
+    <h2>Alterar senha</h2>
+    <form method="post" asp-action="AlterarSenha" class="formulario">
+        <label>Senha atual <input type="password" name="SenhaAtual" autocomplete="current-password" required /></label>
+        <label>Nova senha <input type="password" name="NovaSenha" autocomplete="new-password" minlength="8" maxlength="72" required /></label>
+        <label>Confirmar nova senha <input type="password" name="Confirmacao" autocomplete="new-password" required /></label>
+        <button type="submit" class="botao">Alterar senha</button>
+    </form>
+</section>

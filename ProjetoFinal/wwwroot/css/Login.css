@@ -1,0 +1,695 @@
+﻿/* =========================================
+   EAGLE IM — LOGIN V2
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   ESTRUTURA
+   ========================================= */
+
+.auth-wrapper {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+
+/* =========================================
+   LADO DO FORMULÁRIO
+   ========================================= */
+
+.auth-side-form {
+    flex: 1;
+    min-width: 0;
+    background: radial-gradient(circle at 20% 35%, rgba(188, 19, 254, 0.18), transparent 28%), radial-gradient(circle at 80% 80%, rgba(123, 31, 162, 0.10), transparent 35%), linear-gradient(135deg, #120422 0%, #050008 48%, #000 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+    position: relative;
+    overflow: hidden;
+    animation: aparecer 0.8s ease-out;
+}
+
+
+    /* iluminação ambiente */
+
+    .auth-side-form::before {
+        content: "";
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        background: rgba(188, 19, 254, 0.09);
+        filter: blur(100px);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+    }
+
+
+    /* linhas decorativas */
+
+    .auth-side-form::after {
+        content: "";
+        position: absolute;
+        width: 700px;
+        height: 700px;
+        border: 1px solid rgba(188, 19, 254, 0.07);
+        border-radius: 50%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 80px rgba(188, 19, 254, 0.04), inset 0 0 80px rgba(188, 19, 254, 0.03);
+        pointer-events: none;
+    }
+
+
+/* =========================================
+   CONTAINER
+   ========================================= */
+
+.auth-container {
+    width: 100%;
+    max-width: 395px;
+    position: relative;
+    z-index: 5;
+    animation: formularioEntrando 0.9s ease-out;
+}
+
+
+/* =========================================
+   MARCA
+   ========================================= */
+
+.auth-brand {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+}
+
+    .auth-brand span {
+        color: #bc13fe;
+        text-shadow: 0 0 5px #bc13fe, 0 0 15px rgba(188, 19, 254, 0.8), 0 0 30px rgba(188, 19, 254, 0.35);
+    }
+
+
+/* =========================================
+   TÍTULO
+   ========================================= */
+
+.auth-title {
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 45px;
+    text-align: left;
+    letter-spacing: -1.5px;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+    position: relative;
+}
+
+
+    /* pequena linha abaixo do título */
+
+    .auth-title::after {
+        content: "";
+        display: block;
+        width: 48px;
+        height: 3px;
+        margin-top: 15px;
+        background: #bc13fe;
+        border-radius: 10px;
+        box-shadow: 0 0 8px #bc13fe, 0 0 20px rgba(188, 19, 254, 0.7);
+        animation: linhaTitulo 1s ease-out;
+    }
+
+
+/* =========================================
+   INPUTS
+   ========================================= */
+
+.form-floating {
+    position: relative;
+}
+
+    .form-floating input {
+        background: rgba(0, 0, 0, 0.15) !important;
+        border: none !important;
+        border-bottom: 1px solid #3a3a3a !important;
+        border-radius: 3px 3px 0 0 !important;
+        color: #fff !important;
+        padding-left: 0 !important;
+        box-shadow: none !important;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+
+        /* hover */
+
+        .form-floating input:hover {
+            border-bottom-color: #777 !important;
+        }
+
+
+        /* foco */
+
+        .form-floating input:focus {
+            border-bottom-color: #bc13fe !important;
+            background: rgba(188, 19, 254, 0.025) !important;
+            box-shadow: 0 5px 15px rgba(188, 19, 254, 0.08) !important;
+        }
+
+
+    /* barra de energia */
+
+    .form-floating::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient( 90deg, #7b1fa2, #bc13fe, #df73ff );
+        box-shadow: 0 0 8px rgba(188, 19, 254, 0.8);
+        transition: width 0.45s ease;
+        z-index: 5;
+    }
+
+    .form-floating:focus-within::after {
+        width: 100%;
+    }
+
+
+    /* labels */
+
+    .form-floating label {
+        color: #666 !important;
+        padding-left: 0 !important;
+        transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .form-floating input:focus ~ label,
+    .form-floating input:not(:placeholder-shown) ~ label {
+        color: #bc13fe !important;
+    }
+
+
+    /* remove fundo branco do Bootstrap */
+
+    .form-floating > label {
+        background: transparent !important;
+    }
+
+        .form-floating > label::after {
+            background-color: transparent !important;
+        }
+
+
+/* =========================================
+   LEMBRAR-ME
+   ========================================= */
+
+.form-check {
+    margin-top: 8px;
+}
+
+.form-check-input {
+    background-color: #111 !important;
+    border: 1px solid #444 !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+    .form-check-input:hover {
+        border-color: #bc13fe !important;
+    }
+
+    .form-check-input:checked {
+        background-color: #bc13fe !important;
+        border-color: #bc13fe !important;
+        box-shadow: 0 0 8px rgba(188, 19, 254, 0.5) !important;
+    }
+
+.remember-label {
+    color: #777 !important;
+    font-size: 0.9rem;
+}
+
+
+/* =========================================
+   BOTÃO ENTRAR
+   ========================================= */
+
+.btn-auth {
+    background: linear-gradient( 90deg, #65158a, #8b1db5, #bc13fe ) !important;
+    border: none !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px;
+    border-radius: 30px !important;
+    padding: 14px !important;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease !important;
+    box-shadow: 0 5px 20px rgba(188, 19, 254, 0.25);
+}
+
+
+    /* brilho passando pelo botão */
+
+    .btn-auth::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient( 90deg, transparent, rgba(255, 255, 255, 0.25), transparent );
+        transform: skewX(-20deg);
+        transition: left 0.6s ease;
+    }
+
+    .btn-auth:hover::before {
+        left: 130%;
+    }
+
+
+    .btn-auth:hover {
+        transform: translateY(-3px);
+        background: linear-gradient( 90deg, #8b1db5, #bc13fe, #df73ff ) !important;
+        box-shadow: 0 8px 25px rgba(188, 19, 254, 0.45), 0 0 30px rgba(188, 19, 254, 0.20);
+    }
+
+
+/* =========================================
+   ESQUECEU SENHA
+   ========================================= */
+
+.auth-link {
+    color: #bc13fe !important;
+    text-decoration: none;
+    font-size: 0.9rem;
+    position: relative;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+    .auth-link::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -5px;
+        width: 0;
+        height: 1px;
+        background: #bc13fe;
+        box-shadow: 0 0 8px #bc13fe;
+        transform: translateX(-50%);
+        transition: width 0.3s ease;
+    }
+
+    .auth-link:hover {
+        color: #df73ff !important;
+        text-shadow: 0 0 8px rgba(223, 115, 255, 0.6);
+    }
+
+        .auth-link:hover::after {
+            width: 100%;
+        }
+
+
+/* =========================================
+   LADO DIREITO
+   ========================================= */
+
+.auth-side-info {
+    flex: 1;
+    min-width: 0;
+    background: radial-gradient( circle at 50% 45%, rgba(188, 19, 254, 0.045), transparent 35% ), #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    border-left: 1px solid #151515;
+    position: relative;
+    overflow: hidden;
+    animation: aparecer 1s ease-out;
+}
+
+
+    /* =========================================
+   LINHAS DECORATIVAS DIREITAS
+   ========================================= */
+
+    .auth-side-info::before,
+    .auth-side-info::after {
+        content: "";
+        position: absolute;
+        border: 1px solid rgba(188, 19, 254, 0.10);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .auth-side-info::before {
+        width: 520px;
+        height: 520px;
+        transform: rotate(-18deg);
+        box-shadow: 0 0 60px rgba(188, 19, 254, 0.04);
+    }
+
+    .auth-side-info::after {
+        width: 700px;
+        height: 700px;
+        transform: rotate(18deg);
+        border-color: rgba(188, 19, 254, 0.045);
+    }
+
+
+/* =========================================
+   TÍTULO DIREITO
+   ========================================= */
+
+.welcome-text {
+    font-size: 3.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -1.5px;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+    position: relative;
+    z-index: 5;
+}
+
+
+    /* linha neon */
+
+    .welcome-text::after {
+        content: "";
+        display: block;
+        width: 55px;
+        height: 3px;
+        margin: 18px auto 0;
+        background: #bc13fe;
+        border-radius: 10px;
+        box-shadow: 0 0 8px #bc13fe, 0 0 20px rgba(188, 19, 254, 0.6);
+    }
+
+
+/* =========================================
+   SUBTÍTULO
+   ========================================= */
+
+.welcome-sub {
+    color: #999;
+    margin-bottom: 30px;
+    font-size: 1.05rem;
+    position: relative;
+    z-index: 5;
+    text-align: center;
+}
+
+
+/* =========================================
+   BOTÃO CADASTRAR
+   ========================================= */
+
+.btn-outline-neon {
+    border: 1px solid #bc13fe !important;
+    color: #fff !important;
+    background: rgba(188, 19, 254, 0.02) !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.8px;
+    border-radius: 30px !important;
+    padding: 12px 45px !important;
+    text-decoration: none;
+    position: relative;
+    z-index: 5;
+    overflow: hidden;
+    transition: color 0.3s ease, background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+
+    .btn-outline-neon:hover {
+        background: #bc13fe !important;
+        color: #000 !important;
+        transform: translateY(-3px);
+        box-shadow: 0 0 12px rgba(188, 19, 254, 0.7), 0 0 30px rgba(188, 19, 254, 0.3);
+    }
+
+/* =========================================
+   FUNDO MUSICAL
+   ========================================= */
+
+.music-background {
+    position: absolute;
+    inset: 0;
+    background-image: url('/img/login-musical.png');
+    background-size: cover;
+    background-position: 80% center;
+    background-repeat: no-repeat;
+    opacity: 0.78;
+    filter: saturate(1.25) brightness(0.65) drop-shadow(0 0 12px rgba(188, 19, 254, 0.45));
+    pointer-events: none;
+    z-index: 1;
+    transform: scale(1);
+    animation: musicBackgroundFloat 8s ease-in-out infinite;
+}
+
+/* Conteúdo sempre acima da imagem */
+
+.auth-side-info > .welcome-text,
+.auth-side-info > .welcome-sub,
+.auth-side-info > .btn-outline-neon {
+    position: relative;
+    z-index: 5;
+}
+
+/* Partículas e brilho do mouse atrás da imagem */
+
+.auth-side-info > .mouse-glow,
+.auth-side-info > .particles {
+    z-index: 0;
+}
+
+/* Leve movimento no fundo */
+
+@keyframes musicBackgroundFloat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.025);
+    }
+}
+
+
+/* =========================================
+   ANIMAÇÕES
+   ========================================= */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes formularioEntrando {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+@keyframes linhaTitulo {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+
+    to {
+        width: 48px;
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVO
+   ========================================= */
+
+@media (max-width: 850px) {
+
+    .auth-side-info {
+        display: none;
+    }
+
+    .auth-side-form {
+        width: 100%;
+    }
+
+    .auth-container {
+        max-width: 420px;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .auth-side-form {
+        padding: 30px;
+    }
+
+    .auth-title,
+    .welcome-text {
+        font-size: 2.5rem;
+    }
+}
+
+/* =========================================
+   PARTÍCULAS
+   ========================================= */
+
+.particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #bc13fe;
+    border-radius: 50%;
+    box-shadow: 0 0 6px #bc13fe, 0 0 12px rgba(188, 19, 254, 0.6);
+    opacity: 0;
+    animation: particleFloat linear infinite, particleAppear ease-in-out infinite;
+}
+
+.mouse-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(188, 19, 254, 0.12);
+    filter: blur(70px);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    transition: left 0.15s ease-out, top 0.15s ease-out;
+}
+
+/* =========================================
+   ANIMAÇÃO DAS PARTÍCULAS
+   ========================================= */
+
+@keyframes particleFloat {
+
+    from {
+        transform: translateY(110vh);
+    }
+
+    to {
+        transform: translateY(-10vh);
+    }
+}
+
+
+@keyframes particleAppear {
+
+    0%, 100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* =========================================
+   BOTÃO MOSTRAR / OCULTAR SENHA
+   ========================================= */
+
+.password-container {
+    position: relative;
+}
+
+
+.btn-show-password {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    padding: 4px;
+    transition: opacity 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+
+    /* ÍCONE */
+
+    .btn-show-password svg {
+        width: 24px;
+        height: 24px;
+        display: block;
+    }
+
+
+/* APARECE QUANDO DIGITA */
+
+.password-container.has-text .btn-show-password {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+/* HOVER */
+
+.btn-show-password:hover {
+    color: #bc13fe;
+    transform: translateY(-50%) scale(1.1);
+}
+/* telas baixas (celular deitado): permite rolar */
+body { height: auto; min-height: 100vh; overflow-x: hidden; overflow-y: auto; }
+.auth-wrapper { width: 100%; height: auto; min-height: 100vh; }

@@ -1,0 +1,57 @@
+@model ProdutoAdminViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Produtos";
+}
+
+<section class="page-heading">
+    <div>
+        <h2>Catálogo de produtos</h2>
+        <p>@Model.Instrumentos.Count instrumento(s)</p>
+    </div>
+    <a asp-action="NovoProduto" class="primary-button">+ Adicionar produto</a>
+</section>
+
+<section class="content-card">
+    <form asp-action="Produtos" method="get" class="search-form">
+        <input type="text" name="busca" placeholder="Nome, marca ou categoria" value="@Context.Request.Query["busca"]" />
+        <button type="submit">Buscar</button>
+    </form>
+
+    @if (Model.Instrumentos.Any())
+    {
+        <div class="table-responsive">
+            <table class="admin-table">
+                <thead>
+                    <tr><th>Identificação</th><th>Produto</th><th>Categoria</th><th>Marca</th><th>Preço</th><th>Estoque</th><th>Ações</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var produto in Model.Instrumentos)
+                    {
+                        <tr>
+                            <td>@produto.Identificação</td>
+                            <td>@produto.Nome</td>
+                            <td>@produto.Categoria</td>
+                            <td>@produto.Marca</td>
+                            <td>@produto.Preco.ToString("C")</td>
+                            <td>@produto.Estoque</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a asp-action="EditarProduto" asp-route-id="@produto.Id" class="btn-edit">Editar</a>
+                                    <form asp-action="ExcluirProduto" asp-route-id="@produto.Id" method="post"
+                                          onsubmit="return confirm('Deseja realmente excluir este produto?');">
+                                        <button type="submit" class="btn-delete">Excluir</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state"><h3>Nenhum produto encontrado</h3></div>
+    }
+</section>

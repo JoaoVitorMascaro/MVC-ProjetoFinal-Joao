@@ -1,0 +1,159 @@
+@model CatalogoViewModel
+@{
+    ViewData["Title"] = "Catálogo";
+    var voltar = Context.Request.PathBase + Context.Request.Path + Context.Request.QueryString;
+}
+
+@if (!Model.Filtrando && Model.Produtos.Pagina <= 1)
+{
+    <div id="carouselLoja" class="carousel slide banner" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="~/img/imgCarrousel.jpeg" class="d-block w-100" alt="Destaque Eagle IM">
+            </div>
+            <div class="carousel-item">
+                <img src="~/img/imgCarrousel2.jpeg" class="d-block w-100" alt="Instrumentos Eagle IM">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselLoja" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselLoja" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Próximo</span>
+        </button>
+    </div>
+
+    <section class="loja-intro">
+        <h1>Bem-vindo à <span>Eagle IM</span></h1>
+        <p>Instrumentos musicais para quem está começando e para quem já vive de música.</p>
+        <a class="botao" href="#catalogo">Explorar o catálogo</a>
+    </section>
+
+    if (Model.Categorias.Any())
+    {
+        <section class="loja-secao">
+            <h2>Categorias</h2>
+            <div class="chips">
+                @foreach (var categoria in Model.Categorias)
+                {
+                    <a asp-action="Index" asp-route-categoriaId="@categoria.Id">@categoria.Nome</a>
+                }
+            </div>
+        </section>
+    }
+
+    if (Model.Marcas.Any())
+    {
+        <section class="loja-secao">
+            <h2>Marcas</h2>
+            <div class="chips">
+                @foreach (var marca in Model.Marcas)
+                {
+                    <a asp-action="Index" asp-route-marcaId="@marca.Id">@marca.Nome</a>
+                }
+            </div>
+        </section>
+    }
+}
+
+<section class="loja-secao" id="catalogo">
+    <h2>Instrumentos</h2>
+
+    <partial name="_Mensagens" />
+
+    <form method="get" asp-action="Index" class="filtros">
+        <input type="search" name="busca" value="@Model.Busca" placeholder="Buscar instrumento" aria-label="Buscar" />
+
+        <select name="categoriaId" aria-label="Categoria">
+            <option value="">Todas as categorias</option>
+            @foreach (var categoria in Model.Categorias)
+            {
+                <option value="@categoria.Id" selected="@(categoria.Id == Model.CategoriaId)">@categoria.Nome</option>
+            }
+        </select>
+
+        <select name="marcaId" aria-label="Marca">
+            <option value="">Todas as marcas</option>
+            @foreach (var marca in Model.Marcas)
+            {
+                <option value="@marca.Id" selected="@(marca.Id == Model.MarcaId)">@marca.Nome</option>
+            }
+        </select>
+
+        <select name="ordem" aria-label="Ordenação">
+            <option value="">Nome</option>
+            <option value="preco" selected="@(Model.Ordem == "preco")">Menor preço</option>
+            <option value="preco_desc" selected="@(Model.Ordem == "preco_desc")">Maior preço</option>
+        </select>
+
+        <button type="submit" class="botao">Filtrar</button>
+        @if (Model.Filtrando)
+        {
+            <a asp-action="Index" class="botao botao-contorno">Limpar</a>
+        }
+    </form>
+
+    @if (Model.Produtos.Itens.Any())
+    {
+        <div class="produtos">
+            @foreach (var produto in Model.Produtos.Itens)
+            {
+                <article class="produto">
+                    @* a API não guarda imagem do instrumento *@
+                    <div class="produto-imagem" aria-hidden="true"><span>♫</span><small>@produto.Categoria</small></div>
+
+                    <div class="produto-corpo">
+                        <span class="produto-meta">@produto.Marca · @produto.Categoria</span>
+                        <h3>@produto.Nome</h3>
+                        <p>@produto.Descricao</p>
+                        <strong class="preco">@produto.Preco.ToString("C")</strong>
+
+                        @if (produto.Estoque == 0)
+                        {
+                            <span class="estoque esgotado">Sem estoque</span>
+                            <button class="botao" type="button" disabled>Indisponível</button>
+                        }
+                        else
+                        {
+                            <span class="estoque">@produto.Estoque em estoque</span>
+
+                            if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <form method="post" asp-controller="Carrinho" asp-action="Adicionar">
+                                    <input type="hidden" name="instrumentoId" value="@produto.Id" />
+                                    <input type="hidden" name="returnUrl" value="@voltar" />
+                                    <button type="submit" class="botao">Adicionar ao carrinho</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <a class="botao" asp-area="Identity" asp-page="/Account/Login"
+                                   asp-route-returnUrl="@voltar">Entrar para comprar</a>
+                            }
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+
+        @if (Model.Produtos.TotalPaginas > 1)
+        {
+            <nav class="paginacao" aria-label="Páginas">
+                @for (var p = 1; p <= Model.Produtos.TotalPaginas; p++)
+                {
+                    <a asp-action="Index" asp-route-busca="@Model.Busca" asp-route-categoriaId="@Model.CategoriaId"
+                       asp-route-marcaId="@Model.MarcaId" asp-route-ordem="@Model.Ordem" asp-route-pagina="@p"
+                       class="@(p == Model.Produtos.Pagina ? "atual" : null)">@p</a>
+                }
+            </nav>
+        }
+    }
+    else if (!Model.ErroApi)
+    {
+        <div class="vazio">
+            <p>@(Model.Filtrando ? "Nenhum instrumento encontrado com esses filtros." : "Ainda não há instrumentos cadastrados.")</p>
+        </div>
+    }
+</section>

@@ -1,0 +1,23 @@
+@model DashboardViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Dashboard";
+}
+
+<section class="stats">
+    <article class="stat-card"><span>Produtos</span><h2>@(Model.Produtos?.ToString() ?? "--")</h2><p>Instrumentos cadastrados</p></article>
+    <article class="stat-card"><span>Categorias</span><h2>@(Model.Categorias?.ToString() ?? "--")</h2><p>Departamentos</p></article>
+    <article class="stat-card"><span>Marcas</span><h2>@(Model.Marcas?.ToString() ?? "--")</h2><p>Fabricantes</p></article>
+    <article class="stat-card"><span>Usuários</span><h2>@(Model.Usuarios?.ToString() ?? "--")</h2><p>Contas na loja</p></article>
+    <article class="stat-card"><span>Pedidos</span><h2>@(Model.Pedidos?.ToString() ?? "--")</h2><p>Incluindo cancelados</p></article>
+</section>
+
+<section class="dashboard-section">
+    <h2>Acesso rápido</h2>
+    <div class="quick-actions">
+        <a asp-action="Produtos">Gerenciar produtos</a>
+        <a asp-action="Categorias">Gerenciar categorias</a>
+        <a asp-action="Marcas">Gerenciar marcas</a>
+        <a asp-action="Pedidos">Ver pedidos</a>
+    </div>
+</section>

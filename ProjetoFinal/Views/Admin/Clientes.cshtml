@@ -1,0 +1,41 @@
+@model List<UsuarioAdminDTO>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Clientes";
+}
+
+<section class="content-card">
+    <div class="table-responsive">
+        <table class="admin-table">
+            <thead>
+                <tr><th>Nome</th><th>Usuário</th><th>E-mail</th><th>Cargo</th><th>Ações</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var cliente in Model)
+                {
+                    var admin = cliente.Cargo == "Admin";
+                    <tr>
+                        <td>@cliente.Nome</td>
+                        <td>@cliente.NomeUsuario</td>
+                        <td>@cliente.Email</td>
+                        <td>@cliente.Cargo</td>
+                        <td>
+                            <div class="action-buttons">
+                                <a asp-action="EditarCliente" asp-route-id="@cliente.Id" class="btn-edit">Editar</a>
+                                <form asp-action="AlterarCargoCliente" asp-route-id="@cliente.Id" method="post"
+                                      onsubmit="return confirm('Alterar o cargo desta pessoa?');">
+                                    <input type="hidden" name="cargo" value="@(admin ? "Cliente" : "Admin")" />
+                                    <button type="submit" class="btn-edit">@(admin ? "Tornar cliente" : "Tornar admin")</button>
+                                </form>
+                                <form asp-action="ExcluirCliente" asp-route-id="@cliente.Id" method="post"
+                                      onsubmit="return confirm('Deseja realmente excluir este usuário?');">
+                                    <button type="submit" class="btn-delete">Excluir</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

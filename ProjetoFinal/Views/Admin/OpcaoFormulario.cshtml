@@ -1,0 +1,23 @@
+@model CategoriaAdminViewModel
+@{
+    Layout = "_AdminLayout";
+    var recurso = (string)ViewData["Recurso"]!;
+    var marca = recurso == "Marcas";
+    var sufixo = marca ? "Marca" : "Categoria";
+    var editando = Model.Id != Guid.Empty;
+    ViewData["Title"] = (editando ? "Editar " : "Nova ") + sufixo.ToLower();
+}
+
+<section class="content-card">
+    <form asp-action="@((editando ? "Editar" : "Nova") + sufixo)" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="form-group">
+            <label asp-for="Nome">Nome</label>
+            <input asp-for="Nome" maxlength="@(marca ? 25 : 15)" required />
+        </div>
+        <div class="form-actions">
+            <a asp-action="@recurso" class="btn-secondary">Cancelar</a>
+            <button type="submit" class="primary-button">Salvar</button>
+        </div>
+    </form>
+</section>

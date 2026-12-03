@@ -1,0 +1,39 @@
+@model List<CompraDTO>?
+@{
+    ViewData["Title"] = "Meus pedidos";
+}
+
+<section class="loja-secao">
+    <h1>Meus pedidos</h1>
+    <partial name="_Mensagens" />
+
+    @if (Model != null && !Model.Any())
+    {
+        <div class="vazio">
+            <p>Você ainda não fez nenhum pedido.</p>
+            <a class="botao" asp-controller="Instrumentos" asp-action="Index">Ver instrumentos</a>
+        </div>
+    }
+    else if (Model != null)
+    {
+        <div class="tabela">
+            <table>
+                <thead>
+                    <tr><th>Pedido</th><th>Data</th><th>Total</th><th>Situação</th><th></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var compra in Model)
+                    {
+                        <tr>
+                            <td>#@compra.Numero</td>
+                            <td>@compra.DataLocal.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@compra.ValorTotal.ToString("C")</td>
+                            <td>@compra.Status</td>
+                            <td><a asp-action="Detalhes" asp-route-id="@compra.Id">Detalhes</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

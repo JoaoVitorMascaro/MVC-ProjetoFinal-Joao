@@ -1,0 +1,909 @@
+/* ==========================================================================
+   EAGLE IM - SITE.CSS
+   PALETA NOVA
+   ========================================================================== */
+
+/* ==========================================================================
+   1. BASE DO LAYOUT
+   ========================================================================== */
+
+html,
+body {
+    min-height: 100vh;
+    margin: 0;
+    background-color: black;
+    color: #FFFFFF;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Força o container do ASP.NET a esticar e ocupar o espaço restante */
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+
+/* ==========================================================================
+   2. AJUSTES EXCLUSIVOS PARA CELULAR
+   ========================================================================== */
+
+@media (max-width: 767px) {
+
+    /* Botão do menu hambúrguer */
+    .navbar-toggler {
+        position: relative !important;
+        right: 0 !important;
+        margin-left: auto !important;
+        margin-right: 0 !important;
+        display: block !important;
+    }
+
+    /* Organização interna do menu */
+    .navbar-collapse {
+        background-color: #050505 !important;
+        padding: 15px 10px !important;
+        width: 100% !important;
+    }
+
+        .navbar-collapse.show {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            gap: 15px !important;
+        }
+
+        /* Texto de boas-vindas */
+        .navbar-text,
+        [class*="Hello"],
+        .navbar-collapse .nav-link[title*="Manage"] {
+            position: relative !important;
+            left: 0 !important;
+            top: 0 !important;
+            transform: none !important;
+            display: block !important;
+            text-align: center !important;
+            width: 100% !important;
+            color: #A855F7 !important;
+            font-weight: bold !important;
+            margin: 5px 0 !important;
+        }
+
+        /* Logout */
+        .navbar-collapse form[action*="Logout"],
+        form[action*="Logout"] {
+            position: relative !important;
+            left: 0 !important;
+            top: 0 !important;
+            transform: none !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            width: 100% !important;
+            margin: 10px 0 !important;
+            clear: both !important;
+        }
+
+            /* Botão logout no mobile */
+            form[action*="Logout"] button,
+            form[action*="Logout"] input[type="submit"] {
+                position: relative !important;
+                left: 0 !important;
+                transform: none !important;
+                background-color: #A855F7 !important;
+                color: #FFFFFF !important;
+                border: none !important;
+                padding: 8px 30px !important;
+                border-radius: 20px !important;
+                font-weight: bold !important;
+                width: auto !important;
+                display: inline-block !important;
+            }
+    /* Links Login / Registrar */
+    .navbar-nav {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+
+    /* Links de categorias */
+    header + div a,
+    .category-links a {
+        font-size: 13px !important;
+        display: inline-block !important;
+        margin: 4px 6px !important;
+        white-space: normal !important;
+    }
+}
+
+
+/* ==========================================================================
+   3. FOCUS DO BOOTSTRAP
+   ========================================================================== */
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #A855F7;
+}
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+
+/* ==========================================================================
+   4. HEADER / NAVBAR
+   ========================================================================== */
+
+header,
+.navbar {
+    background-color: #050505 !important;
+    border-bottom: 1px solid rgba(139, 43, 226, 0.45);
+    padding: 15px 0;
+    position: relative !important;
+}
+
+    /* Remove posicionamentos intermediários */
+    .navbar div,
+    .navbar-collapse,
+    .container-fluid,
+    .container,
+    .navbar-nav {
+        position: static !important;
+    }
+
+
+    /* ==========================================================================
+   5. LINKS DO HEADER
+   ========================================================================== */
+
+    .navbar-brand,
+    .nav-link,
+    header a {
+        color: #A855F7 !important;
+        text-shadow: 0 0 5px rgba(168, 85, 247, 0.45);
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+        .navbar-brand:hover,
+        .nav-link:hover,
+        header a:hover {
+            color: #C026FF !important;
+            text-shadow: 0 0 8px rgba(192, 38, 255, 0.8), 0 0 18px rgba(192, 38, 255, 0.45);
+        }
+
+
+        /* ==========================================================================
+   7. ÁREA DE CATEGORIAS
+   ========================================================================== */
+
+    header + div,
+    .category-links {
+        background-color: #080808 !important;
+        text-align: center;
+        padding: 8px 0;
+    }
+
+
+/* ==========================================================================
+   8. LINKS DE PÁGINAS
+   ========================================================================== */
+
+#pages a {
+    text-decoration: none;
+    color: #A855F7;
+    text-shadow: 0 0 5px rgba(168, 85, 247, 0.45);
+    margin-bottom: 15px;
+    padding: 5px 10px;
+    transition: all 0.3s ease;
+}
+
+    #pages a:hover {
+        color: #C026FF;
+        text-shadow: 0 0 10px rgba(192, 38, 255, 0.8), 0 0 20px rgba(192, 38, 255, 0.35);
+    }
+
+
+/* ==========================================================================
+   9. USUÁRIO / LOGOUT DO HEADER
+   ========================================================================== */
+
+.auth-header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-left: auto;
+}
+
+
+/* Texto Hello */
+
+.hello-text {
+    color: #A855F7;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+    white-space: nowrap;
+}
+
+
+/* Botão logout */
+
+.btn-logout-header {
+    background-color: #A855F7;
+    color: #FFFFFF;
+    border: none;
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.35);
+}
+
+    .btn-logout-header:hover {
+        background-color: #C026FF;
+        box-shadow: 0 0 15px rgba(192, 38, 255, 0.65);
+        transform: translateY(-1px);
+        color: #FFFFFF;
+    }
+
+
+
+/* ==========================================================================
+   FOOTER EAGLE IM
+   ========================================================================== */
+
+.eagle-footer {
+    width: 100%;
+    margin-top: auto;
+    background: #10101B;
+    color: #BFC0CC;
+    border-top: 2px solid rgba(168, 85, 247, 0.65);
+    font-family: inherit;
+}
+
+.eagle-footer-main {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 55px 35px 45px;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr 1fr;
+    column-gap: 42px;
+    row-gap: 35px;
+    align-items: start;
+}
+
+.eagle-footer-brand,
+.eagle-footer-column {
+    min-width: 0;
+}
+
+.eagle-footer-logo {
+    display: inline-block;
+    margin: 0 0 16px;
+    color: #FFFFFF !important;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-decoration: none !important;
+    text-shadow: none !important;
+}
+
+    .eagle-footer-logo span {
+        color: #A855F7;
+    }
+
+    .eagle-footer-logo:hover {
+        color: #C026FF !important;
+    }
+
+.eagle-footer-brand > p {
+    max-width: 330px;
+    margin: 0;
+    color: #BFC0CC;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.eagle-footer h3 {
+    margin: 4px 0 22px;
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 700;
+    text-shadow: none;
+}
+
+    .eagle-footer h3::after {
+        content: "";
+        display: block;
+        width: 34px;
+        height: 3px;
+        margin-top: 10px;
+        border-radius: 3px;
+        background: #A855F7;
+    }
+
+.eagle-footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+    .eagle-footer-column a {
+        display: inline-block;
+        margin: 0;
+        padding: 0;
+        color: #BFC0CC !important;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.5;
+        text-decoration: none !important;
+        text-shadow: none !important;
+        transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+        .eagle-footer-column a:hover {
+            color: #C084FC !important;
+            transform: translateX(4px);
+        }
+
+.eagle-payment {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+    .eagle-payment h3 {
+        margin: 0;
+        font-size: 15px;
+    }
+
+    .eagle-payment img {
+        display: block;
+        width: 100%;
+        max-width: 260px;
+        height: auto;
+        object-fit: contain;
+        background: #FFFFFF;
+        border-radius: 3px;
+    }
+
+.eagle-footer-bottom {
+    width: calc(100% - 70px);
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+    .eagle-footer-bottom p {
+        margin: 0;
+        color: #858594;
+        font-size: 13px;
+    }
+
+    .eagle-footer-bottom a {
+        color: #B78AEF !important;
+        font-size: 13px;
+        text-decoration: none !important;
+        text-shadow: none !important;
+        transition: color 0.2s ease;
+    }
+
+        .eagle-footer-bottom a:hover {
+            color: #D8B4FE !important;
+        }
+
+/* Responsividade do footer */
+@media (min-width: 768px) and (max-width: 1050px) {
+    .eagle-footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 35px;
+    }
+}
+
+@media (max-width: 767px) {
+    .eagle-footer-main {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 38px 25px;
+    }
+
+    .eagle-footer-brand > p {
+        max-width: 100%;
+    }
+
+    .eagle-footer-bottom {
+        width: calc(100% - 50px);
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        padding: 18px 0;
+    }
+}
+
+
+
+
+
+
+
+/* Filhos */
+
+#identity-right-block .user-welcome-text,
+#identity-right-block form,
+#identity-right-block .btn-logout-neon {
+    position: static !important;
+    transform: none !important;
+    float: none !important;
+}
+
+
+/* Texto */
+
+.user-welcome-text {
+    color: #A855F7 !important;
+    font-weight: bold !important;
+    text-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+    white-space: nowrap !important;
+}
+
+
+/* Botão */
+
+.btn-logout-neon {
+    background-color: #A855F7 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    padding: 6px 20px !important;
+    border-radius: 20px !important;
+    font-weight: bold !important;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.35) !important;
+    transition: all 0.3s ease !important;
+    cursor: pointer;
+    white-space: nowrap !important;
+}
+
+
+    /* Hover */
+
+    .btn-logout-neon:hover {
+        background-color: #C026FF !important;
+        box-shadow: 0 0 15px rgba(192, 38, 255, 0.65) !important;
+        transform: scale(1.05) !important;
+    }
+
+
+/* ==========================================================================
+   14. BOTÃO DO MENU LATERAL
+   ========================================================================== */
+
+.menu-button {
+    color: #A855F7 !important;
+    font-size: 24px;
+    border: none !important;
+    background: transparent !important;
+    text-shadow: 0 0 5px rgba(168, 85, 247, 0.5);
+    transition: all 0.3s ease;
+}
+
+    .menu-button:hover {
+        color: #C026FF !important;
+        text-shadow: 0 0 10px rgba(192, 38, 255, 0.8), 0 0 20px rgba(192, 38, 255, 0.45);
+        transform: scale(1.1);
+    }
+
+
+/* ==========================================================================
+   15. MENU LATERAL
+   ========================================================================== */
+
+.menu-lateral {
+    background-color: #080808 !important;
+    color: #FFFFFF !important;
+    width: 350px !important;
+    border-right: 1px solid #8B2BE2 !important;
+    box-shadow: 5px 0 25px rgba(139, 43, 226, 0.25);
+    transition: transform 0.4s ease-in-out !important;
+}
+
+
+/* ==========================================================================
+   16. TÍTULO DO MENU
+   ========================================================================== */
+
+.titulo-menu {
+    color: #A855F7 !important;
+    font-weight: bold;
+    font-size: 24px;
+    text-shadow: 0 0 5px #A855F7, 0 0 10px rgba(168, 85, 247, 0.7), 0 0 20px rgba(192, 38, 255, 0.4);
+}
+
+/* ==========================================================================
+   17. BOTÃO FECHAR
+   ========================================================================== */
+
+.menu-lateral .btn-close {
+    filter: invert(1);
+    opacity: 0.8;
+    transition: all 0.3s ease;
+}
+
+    .menu-lateral .btn-close:hover {
+        opacity: 1;
+        transform: rotate(90deg) scale(1.1);
+        filter: invert(30%) sepia(100%) saturate(5000%) hue-rotate(270deg);
+    }
+
+
+/* ==========================================================================
+   18. ESPAÇAMENTO DO MENU
+   ========================================================================== */
+
+.menu-lateral .offcanvas-body {
+    padding-top: 30px;
+}
+
+/* ==========================================================================
+   19. ITENS DO MENU
+   ========================================================================== */
+
+.menu-lateral .item-menu {
+    display: block;
+    width: 100%;
+    color: #FFFFFF !important;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 14px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    border-bottom: 3px solid rgba(139, 43, 226, 0.25);
+    transition: all 0.3s ease;
+}
+
+
+    /* Hover */
+
+    .menu-lateral .item-menu:hover {
+        border-bottom: 3px solid rgba(192, 38, 255, 0.65) !important;
+        box-shadow: 0 1px 8px rgba(168, 85, 247, 0.18);
+        color: #C026FF !important;
+    }
+
+
+/* ==========================================================================
+   20. BOTÕES DAS CATEGORIAS
+   ========================================================================== */
+
+.menu-lateral .item-menu-botao {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 3px solid rgba(139, 43, 226, 0.25) !important;
+    outline: none !important;
+    color: #FFFFFF !important;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 14px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+
+    /* Hover */
+
+    .menu-lateral .item-menu-botao:hover {
+        color: #C026FF !important;
+        background-color: rgba(168, 85, 247, 0.10) !important;
+        text-shadow: 0 0 5px #A855F7, 0 0 10px rgba(192, 38, 255, 0.5);
+        transform: translateX(5px);
+        border-bottom-color: rgba(192, 38, 255, 0.65) !important;
+    }
+
+
+
+    /* ==========================================================================
+   21. SETA DO MENU
+   ========================================================================== */
+
+    .menu-lateral .item-menu-botao span {
+        font-size: 24px;
+        line-height: 1;
+        display: inline-block;
+        transition: transform 0.3s ease;
+        filter: drop-shadow(0 0 5px #A855F7);
+    }
+
+
+    /* Brilho */
+
+    .menu-lateral .item-menu-botao:hover span {
+        text-shadow: 0 0 5px #A855F7, 0 0 10px #C026FF;
+    }
+
+
+    /* Rotação */
+
+    .menu-lateral .item-menu-botao.aberto span {
+        transform: rotate(90deg);
+    }
+
+
+/* ==========================================================================
+   22. SUBMENU
+   ========================================================================== */
+
+.submenu {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    padding-left: 15px;
+    margin-left: 15px;
+    margin-bottom: 0;
+    border-left: 2px solid #8B2BE2;
+    transition: max-height 0.4s ease, opacity 0.3s ease, margin-bottom 0.4s ease;
+}
+
+
+    /* Submenu aberto */
+
+    .submenu.aberto {
+        max-height: 300px;
+        opacity: 1;
+        margin-bottom: 10px;
+    }
+
+
+        /* Links aparecem */
+
+        .submenu.aberto a {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+            /* ==========================================================================
+   23. ANIMAÇÃO DOS LINKS DO SUBMENU
+   ========================================================================== */
+
+            .submenu.aberto a:nth-child(1) {
+                transition-delay: 0.05s;
+            }
+
+            .submenu.aberto a:nth-child(2) {
+                transition-delay: 0.10s;
+            }
+
+            .submenu.aberto a:nth-child(3) {
+                transition-delay: 0.15s;
+            }
+
+            .submenu.aberto a:nth-child(4) {
+                transition-delay: 0.20s;
+            }
+
+            .submenu.aberto a:nth-child(5) {
+                transition-delay: 0.25s;
+            }
+
+            .submenu.aberto a:nth-child(6) {
+                transition-delay: 0.30s;
+            }
+
+
+
+    /* ==========================================================================
+   24. LINKS DO SUBMENU
+   ========================================================================== */
+
+    .submenu a {
+        display: block;
+        color: #B8B8B8 !important;
+        text-decoration: none;
+        font-size: 16px;
+        padding: 10px 15px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+
+        /* Hover */
+
+        .submenu a:hover {
+            color: #C026FF !important;
+            background-color: rgba(168, 85, 247, 0.10);
+            text-shadow: 0 0 5px #A855F7, 0 0 10px rgba(192, 38, 255, 0.5);
+            padding-left: 20px;
+        }
+
+
+
+/* ==========================================
+   MENU DE PERFIL - EAGLE IM
+   ========================================== */
+
+.profile-dropdown {
+    position: relative;
+}
+
+.profile-dropdown-toggle {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #C084FC !important;
+    background: #151515;
+    border: 1px solid #8B2BE2;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+    .profile-dropdown-toggle:hover,
+    .profile-dropdown-toggle[aria-expanded="true"] {
+        color: #FFFFFF !important;
+        background: #8B2BE2;
+        box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+        transform: scale(1.05);
+    }
+
+.profile-menu {
+    min-width: 230px;
+    margin-top: 12px !important;
+    padding: 10px;
+    background: #111111 !important;
+    border: 1px solid #7134A5 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
+.profile-user {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 12px;
+    overflow-wrap: anywhere;
+}
+
+.profile-user-label {
+    color: #92929B;
+    font-size: 12px;
+}
+
+.profile-user strong {
+    color: #FFFFFF;
+    font-size: 14px;
+}
+
+.profile-menu .dropdown-divider {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.profile-menu .dropdown-item {
+    padding: 10px 12px;
+    border-radius: 7px;
+    color: #D0D0D0 !important;
+    background: transparent;
+    font-size: 14px;
+    text-decoration: none !important;
+    text-shadow: none !important;
+    transition: all 0.2s ease;
+}
+
+    .profile-menu .dropdown-item:hover {
+        color: #FFFFFF !important;
+        background: rgba(168, 85, 247, 0.15);
+    }
+
+.profile-menu form {
+    width: 100%;
+    margin: 0;
+}
+
+.profile-menu .profile-logout {
+    width: 100%;
+    text-align: left;
+    color: #F87171 !important;
+}
+
+    .profile-menu .profile-logout:hover {
+        color: #FFFFFF !important;
+        background: rgba(239, 68, 68, 0.18);
+    }
+
+
+
+/* ==========================================
+   CORREÇÃO DO DROPDOWN DE PERFIL
+   ========================================== */
+
+/* Impede que o formulário de logout fique absoluto */
+header .profile-menu form,
+.navbar .profile-menu form {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+    /* Corrige o botão de sair */
+    header .profile-menu form button.profile-logout,
+    .navbar .profile-menu form button.profile-logout {
+        position: static !important;
+        display: flex !important;
+        width: 100% !important;
+        height: auto !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        margin: 0 !important;
+        padding: 10px 12px !important;
+        transform: none !important;
+        border: none !important;
+        border-radius: 7px !important;
+        background: transparent !important;
+        color: #F87171 !important;
+        text-align: left !important;
+        box-shadow: none !important;
+    }
+
+        /* Hover do botão */
+        header .profile-menu form button.profile-logout:hover,
+        .navbar .profile-menu form button.profile-logout:hover {
+            background: rgba(239, 68, 68, 0.18) !important;
+            color: #FFFFFF !important;
+        }
+
+/* Garante que o conteúdo do menu fique organizado */
+.profile-menu .profile-user {
+    position: static !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+}
+
+.profile-menu .dropdown-item {
+    position: static !important;
+    transform: none !important;
+}

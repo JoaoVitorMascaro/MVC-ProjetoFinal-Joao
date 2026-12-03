@@ -1,0 +1,90 @@
+@model CarrinhoDTO?
+@{
+    ViewData["Title"] = "Carrinho";
+}
+
+<section class="loja-secao">
+    <h1>Seu carrinho</h1>
+    <partial name="_Mensagens" />
+
+    @if (Model == null)
+    {
+        <div class="vazio">
+            <p>Não foi possível carregar o carrinho.</p>
+            <a class="botao" asp-action="Index">Tentar novamente</a>
+        </div>
+    }
+    else if (!Model.Itens.Any())
+    {
+        <div class="vazio">
+            <span class="vazio-icone" aria-hidden="true">♫</span>
+            <p>Seu carrinho está vazio.</p>
+            <a class="botao" asp-controller="Instrumentos" asp-action="Index">Ver instrumentos</a>
+        </div>
+    }
+    else
+    {
+        <div class="carrinho">
+            <ul class="carrinho-itens">
+                @foreach (var item in Model.Itens)
+                {
+                    <li class="item">
+                        <div class="item-imagem" aria-hidden="true">♫</div>
+
+                        <div class="item-info">
+                            <h2>@item.Nome</h2>
+                            <span class="produto-meta">@item.Marca</span>
+                            <span>@item.PrecoUnitario.ToString("C") cada</span>
+                            @if (item.Aviso != null)
+                            {
+                                <span class="estoque esgotado">@item.Aviso</span>
+                            }
+                        </div>
+
+                        <div class="quantidade">
+                            <form method="post" asp-action="Atualizar">
+                                <input type="hidden" name="instrumentoId" value="@item.InstrumentoId" />
+                                <input type="hidden" name="quantidade" value="@(item.Quantidade - 1)" />
+                                <button type="submit" aria-label="Diminuir" disabled="@(item.Quantidade <= 1)">−</button>
+                            </form>
+                            <span>@item.Quantidade</span>
+                            <form method="post" asp-action="Atualizar">
+                                <input type="hidden" name="instrumentoId" value="@item.InstrumentoId" />
+                                <input type="hidden" name="quantidade" value="@(item.Quantidade + 1)" />
+                                <button type="submit" aria-label="Aumentar" disabled="@(item.Quantidade >= item.Estoque)">+</button>
+                            </form>
+                        </div>
+
+                        <strong class="item-subtotal">@item.Subtotal.ToString("C")</strong>
+
+                        <form method="post" asp-action="Remover">
+                            <input type="hidden" name="instrumentoId" value="@item.InstrumentoId" />
+                            <button type="submit" class="link-perigo">Remover</button>
+                        </form>
+                    </li>
+                }
+            </ul>
+
+            <aside class="resumo">
+                <h2>Resumo</h2>
+                <p><span>Itens</span><span>@Model.TotalUnidades</span></p>
+                <p class="resumo-total"><span>Total</span><span>@Model.ValorTotal.ToString("C")</span></p>
+
+                @if (Model.PodeFinalizar)
+                {
+                    <a class="botao" asp-action="Checkout">Continuar para a finalização</a>
+                }
+                else
+                {
+                    <p class="estoque esgotado">Ajuste os itens sem estoque suficiente para continuar.</p>
+                }
+
+                <a class="botao botao-contorno" asp-controller="Instrumentos" asp-action="Index">Continuar comprando</a>
+
+                <form method="post" asp-action="Esvaziar" onsubmit="return confirm('Esvaziar o carrinho?');">
+                    <button type="submit" class="link-perigo">Esvaziar carrinho</button>
+                </form>
+            </aside>
+        </div>
+    }
+</section>

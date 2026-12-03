@@ -1,0 +1,80 @@
+﻿@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="container py-5">
+
+    <!-- Apresentação -->
+    <section class="text-center py-5 rounded-4"
+             style="background: linear-gradient(135deg, #171326, #35205c); color: white;">
+
+        <div class="py-5">
+            <h1 class="display-3 fw-bold">
+                EAGLE <span style="color: #b78aff;">IM</span>
+            </h1>
+
+            <h2 class="h4 mt-3">
+                Sua paixão pela música começa aqui.
+            </h2>
+
+            <p class="mt-3 text-light">
+                Encontre instrumentos e equipamentos para transformar
+                sua paixão em música.
+            </p>
+
+            <a asp-controller="Instrumentos"
+               asp-action="Index"
+               class="btn btn-lg mt-4 px-5"
+               style="background-color: #a855f7; color: white;">
+                Explorar catálogo
+            </a>
+        </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section class="row text-center mt-5 g-4">
+
+        <div class="col-md-4">
+            <div class="p-4 rounded-4 h-100"
+                 style="background-color: #f3edfc;">
+                <div class="display-4">🎸</div>
+                <h4 class="mt-3">Variedade</h4>
+                <p>Instrumentos para diferentes estilos musicais.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="p-4 rounded-4 h-100"
+                 style="background-color: #f3edfc;">
+                <div class="display-4">🎹</div>
+                <h4 class="mt-3">Qualidade</h4>
+                <p>Equipamentos para acompanhar sua evolução.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="p-4 rounded-4 h-100"
+                 style="background-color: #f3edfc;">
+                <div class="display-4">🎵</div>
+                <h4 class="mt-3">Paixão pela música</h4>
+                <p>Tudo para você viver sua experiência musical.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Chamada final -->
+    <section class="text-center py-5 mt-4">
+        <h2 class="fw-bold">Encontre seu próximo instrumento</h2>
+        <p class="text-muted">
+            Explore nosso catálogo e descubra novas possibilidades.
+        </p>
+
+        <a asp-controller="Instrumentos"
+           asp-action="Index"
+           class="btn btn-outline-dark px-4">
+            Ver instrumentos
+        </a>
+    </section>
+
+</div>

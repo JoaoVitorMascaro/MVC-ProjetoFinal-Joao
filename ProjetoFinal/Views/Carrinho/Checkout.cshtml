@@ -1,0 +1,42 @@
+@model CarrinhoDTO
+@{
+    ViewData["Title"] = "Finalizar pedido";
+}
+
+<section class="loja-secao">
+    <h1>Revise seu pedido</h1>
+    <partial name="_Mensagens" />
+
+    <div class="aviso aviso-info">
+        Finalização <strong>demonstrativa</strong> (projeto acadêmico): não há pagamento nem cobrança.
+    </div>
+
+    <div class="tabela">
+        <table>
+            <thead>
+                <tr><th>Produto</th><th>Qtd.</th><th>Preço</th><th>Subtotal</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Itens)
+                {
+                    <tr>
+                        <td>@item.Nome <small>@item.Marca</small></td>
+                        <td>@item.Quantidade</td>
+                        <td>@item.PrecoUnitario.ToString("C")</td>
+                        <td>@item.Subtotal.ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr><td colspan="3">Total</td><td>@Model.ValorTotal.ToString("C")</td></tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div class="acoes">
+        <a class="botao botao-contorno" asp-action="Index">Voltar ao carrinho</a>
+        <form method="post" asp-action="Finalizar">
+            <button type="submit" class="botao">Confirmar pedido</button>
+        </form>
+    </div>
+</section>

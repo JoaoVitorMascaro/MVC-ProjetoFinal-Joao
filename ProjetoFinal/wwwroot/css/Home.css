@@ -1,0 +1,98 @@
+﻿body {
+    text-align: center;
+    color: #FFFFFF;
+    background-color: #080808;
+}
+
+/* Miolo do site */
+#container {
+    background-color: #151515;
+    padding: 40px 20px;
+    border-radius: 15px;
+    margin: 20px auto;
+    width: 95%;
+    max-width: 1400px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+}
+
+/* Títulos das seções */
+#maisVendidos h1,
+#Tagima h1 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: #FFFFFF;
+    text-shadow:
+        0 0 8px rgba(168, 85, 247, 0.55),
+        0 0 18px rgba(192, 38, 255, 0.20);
+}
+
+/* Cards */
+.card {
+    height: 550px;
+    background-color: #151515 !important;
+    border: 1px solid rgba(139, 43, 226, 0.45) !important;
+    color: #FFFFFF !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Hover dos produtos */
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #A855F7 !important;
+
+    box-shadow:
+        0 0 15px rgba(168, 85, 247, 0.35),
+        0 0 30px rgba(192, 38, 255, 0.12);
+}
+
+/* Imagem */
+.card img {
+    height: 275px;
+    object-fit: cover;
+    background-color: #FFFFFF;
+}
+
+/* Corpo do card */
+.card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #151515;
+}
+
+/* Nome do produto */
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #FFFFFF;
+}
+
+/* Botão Comprar */
+.card .btn-primary {
+    background-color: transparent !important;
+    border: 2px solid #A855F7 !important;
+    color: #A855F7 !important;
+
+    font-weight: bold;
+    text-transform: uppercase;
+
+    transition:
+        all 0.3s ease;
+}
+
+/* Hover do botão */
+.card .btn-primary:hover {
+    background-color: #A855F7 !important;
+    border-color: #A855F7 !important;
+    color: #FFFFFF !important;
+
+    box-shadow:
+        0 0 10px rgba(168, 85, 247, 0.7),
+        0 0 25px rgba(192, 38, 255, 0.25);
+}

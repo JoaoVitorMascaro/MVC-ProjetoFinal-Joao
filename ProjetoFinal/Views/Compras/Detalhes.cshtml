@@ -1,0 +1,46 @@
+@model CompraDTO
+@{
+    ViewData["Title"] = "Pedido #" + Model.Numero;
+}
+
+<section class="loja-secao">
+    <h1>Pedido #@Model.Numero</h1>
+    <partial name="_Mensagens" />
+
+    <p>
+        @Model.DataLocal.ToString("dd/MM/yyyy HH:mm") · Situação: <strong>@Model.Status</strong> · Cliente: @Model.Nome
+    </p>
+
+    <div class="tabela">
+        <table>
+            <thead>
+                <tr><th>Produto</th><th>Qtd.</th><th>Preço</th><th>Subtotal</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Itens)
+                {
+                    <tr>
+                        <td>@item.Nome</td>
+                        <td>@item.Quantidade</td>
+                        <td>@item.PrecoUnitario.ToString("C")</td>
+                        <td>@item.SubTotal.ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr><td colspan="3">Total</td><td>@Model.ValorTotal.ToString("C")</td></tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div class="acoes">
+        <a class="botao botao-contorno" asp-action="Index">Meus pedidos</a>
+        @if (Model.Ativa)
+        {
+            <form method="post" asp-action="Cancelar" asp-route-id="@Model.Id"
+                  onsubmit="return confirm('Cancelar este pedido?');">
+                <button type="submit" class="link-perigo">Cancelar pedido</button>
+            </form>
+        }
+    </div>
+</section>

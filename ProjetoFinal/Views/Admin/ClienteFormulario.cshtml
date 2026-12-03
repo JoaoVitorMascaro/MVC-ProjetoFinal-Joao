@@ -1,0 +1,29 @@
+@model ClienteAdminViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Editar cliente";
+}
+
+<section class="content-card">
+    <form asp-action="EditarCliente" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="form-grid">
+            <div class="form-group">
+                <label asp-for="Nome">Nome</label>
+                <input asp-for="Nome" minlength="2" maxlength="100" required />
+            </div>
+            <div class="form-group">
+                <label asp-for="NomeUsuario">Nome de usuário</label>
+                <input asp-for="NomeUsuario" minlength="3" maxlength="30" required />
+            </div>
+            <div class="form-group full-width">
+                <label>E-mail (ligado ao login, não editável)</label>
+                <input value="@Model.Email" disabled />
+            </div>
+        </div>
+        <div class="form-actions">
+            <a asp-action="Clientes" class="btn-secondary">Cancelar</a>
+            <button type="submit" class="primary-button">Salvar</button>
+        </div>
+    </form>
+</section>

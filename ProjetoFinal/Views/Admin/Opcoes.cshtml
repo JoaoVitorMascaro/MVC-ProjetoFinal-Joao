@@ -1,0 +1,35 @@
+@model CategoriaAdminViewModel
+@{
+    Layout = "_AdminLayout";
+    var recurso = (string)ViewData["Recurso"]!;
+    var marca = recurso == "Marcas";
+    var singular = marca ? "marca" : "categoria";
+    var sufixo = marca ? "Marca" : "Categoria";
+    ViewData["Title"] = recurso;
+}
+
+<section class="page-heading">
+    <div><h2>@recurso cadastradas</h2></div>
+    <a asp-action="@("Nova" + sufixo)" class="primary-button">+ Nova @singular</a>
+</section>
+
+<section class="category-grid">
+    @foreach (var opcao in Model.Categorias)
+    {
+        <article class="category-card">
+            <h3>@opcao.Nome</h3>
+            <div class="action-buttons">
+                <a asp-action="@("Editar" + sufixo)" asp-route-id="@opcao.Id" class="btn-edit">Editar</a>
+                <form asp-action="@("Excluir" + sufixo)" asp-route-id="@opcao.Id" method="post"
+                      onsubmit="return confirm('Deseja realmente excluir?');">
+                    <button type="submit" class="btn-delete">Excluir</button>
+                </form>
+            </div>
+        </article>
+    }
+</section>
+
+@if (!Model.Categorias.Any())
+{
+    <div class="empty-state"><h3>Nada cadastrado ainda</h3></div>
+}
